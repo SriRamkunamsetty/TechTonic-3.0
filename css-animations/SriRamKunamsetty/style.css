@@ -1,0 +1,161 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #090d16;
+  --cyan: #22d3ee;
+  --blue: #3b82f6;
+  --violet: #a78bfa;
+  --text: #cbd5e1;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #111827 0%, var(--bg) 70%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.loader {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  will-change: transform;
+}
+
+.ring-outer {
+  width: 160px;
+  height: 160px;
+  border-top-color: var(--cyan);
+  border-right-color: rgba(34, 211, 238, 0.25);
+  animation: spin 2.2s cubic-bezier(0.6, 0.05, 0.4, 0.95) infinite;
+}
+
+.ring-middle {
+  width: 120px;
+  height: 120px;
+  border-bottom-color: var(--violet);
+  border-left-color: rgba(167, 139, 250, 0.25);
+  animation: spin-reverse 1.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ring-inner {
+  width: 82px;
+  height: 82px;
+  border-top-color: var(--blue);
+  border-bottom-color: rgba(59, 130, 246, 0.3);
+  animation: spin 1.25s linear infinite;
+}
+
+.orbit {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  animation: spin 2.8s linear infinite;
+  will-change: transform;
+}
+
+.dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+.core {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.55);
+  animation: pulse 1.6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.label {
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.ellipsis {
+  display: inline-block;
+  animation: fade 1.4s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.78);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .orbit,
+  .core,
+  .ellipsis {
+    animation-duration: 6s;
+  }
+}
