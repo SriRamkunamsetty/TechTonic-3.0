@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Event Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Keyboard Event Visualizer</h1>
+      <p>Press any key to inspect its live <code>KeyboardEvent</code> data.</p>
+    </header>
+
+    <section class="key-display" aria-live="polite">
+      <div id="keycap" class="keycap">
+        <span id="key-label">Press a key</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">event.key</span>
+          <span id="event-key" class="meta-value">-</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">event.code</span>
+          <span id="event-code" class="meta-value">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Modifiers</h2>
+      <div class="modifiers">
+        <div id="mod-shift" class="mod-pill">Shift</div>
+        <div id="mod-ctrl" class="mod-pill">Control</div>
+        <div id="mod-alt" class="mod-pill">Alt</div>
+        <div id="mod-meta" class="mod-pill">Meta</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Recent Keys (Last 5)</h2>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">No keys pressed yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
