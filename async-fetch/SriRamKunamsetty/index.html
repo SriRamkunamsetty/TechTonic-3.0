@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>GitHub Profile Card</h1>
+      <p>Enter any GitHub username to fetch their live public profile.</p>
+    </header>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label class="sr-only" for="username-input">GitHub Username</label>
+      <input
+        id="username-input"
+        type="text"
+        placeholder="e.g. SriRamKunamsetty"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="search-button" type="submit">Search</button>
+    </form>
+
+    <div id="loading" class="status-box loading hidden" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Fetching profile from GitHub...</span>
+    </div>
+
+    <div id="error" class="status-box error hidden" role="alert">
+      <p id="error-message"></p>
+    </div>
+
+    <article id="profile-card" class="profile-card hidden" aria-live="polite">
+      <div class="profile-top">
+        <img id="avatar" class="avatar" src="" alt="" />
+        <div class="identity">
+          <h2 id="display-name"></h2>
+          <p id="handle" class="handle"></p>
+        </div>
+      </div>
+
+      <p id="bio" class="bio"></p>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Public Repos</dt>
+          <dd id="repos-count">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Followers</dt>
+          <dd id="followers-count">0</dd>
+        </div>
+      </dl>
+
+      <a
+        id="profile-link"
+        class="profile-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View GitHub Profile
+      </a>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
